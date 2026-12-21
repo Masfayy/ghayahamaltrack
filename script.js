@@ -1,5 +1,5 @@
   // Import the functions you need from the SDKs you need
-import {getAuth,GoogleAuthProvider,onAuthStateChanged,signInWithPopup} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
 import { getStorage } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
