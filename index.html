@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2119">
+  <meta name="description" content="Ramadan IPM Tracker - kegiatan, tugas, dan laporan kader selama Ramadan.">
+  <title>Ramadhan Syarif</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome">
+      <span class="brand-mark">
+          <img src="logo-ipm.png" alt="Logo IPM" class="logo-ipm">
+      </span>
+      <span><strong id="orgShort">GHAYAH AMALTRACK</strong><small id="schoolShort">Set Goals. Track Goodness. Grow Together</small><small>by. pr ipm smk muhammadiyah 1 jakarta</small></span>
+    </a>
+    <nav class="nav">
+      <button class="nav-link active" data-view="publicView">Beranda</button>
+      <button class="nav-link hidden" id="workspaceNav" data-view="workspaceView">Beranda Kader</button>
+      <button class="nav-link hidden" id="adminNav" data-view="adminView">Admin</button>
+      <button class="btn btn-outline" id="loginBtn">Masuk dengan Google</button>
+      <button class="btn btn-outline hidden" id="logoutBtn">Keluar</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="publicView" class="view">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">RAMADHAN SYARIF • BERGERAK • BERKEMAJUAN</p>
+          <h1 id="heroTitle">Ramadan yang bermakna, kader yang berdampak.</h1>
+          <p id="heroDescription">Pantau kegiatan, tumbuhkan kebiasaan baik, dan dokumentasikan kontribusi kader IPM selama Ramadan.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="heroLogin">Masuk sebagai kader</button>
+            <a class="btn btn-ghost" href="#activitySection">Lihat kegiatan</a>
+          </div>
+          <p class="small muted" id="authHint">Beranda publik.</p>
+        </div>
+        <div class="date-card">
+          <span class="date-label">HARI INI</span>
+          <strong id="gregorianDate">Memuat tanggal…</strong>
+          <span class="hijri-date" id="hijriDate">Memuat kalender Hijriah…</span>
+          <small id="calendarNote">Kalender Hijriah dari layanan kalender eksternal.</small>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <article class="panel verse-panel">
+          <div class="section-head">
+            <div><p class="eyebrow">PENGINGAT HARIAN</p><h2>One Day One Ayat / Hadis</h2></div>
+            <span class="pill">Hari ini</span>
+          </div>
+          <blockquote id="dailyText">“Sesungguhnya bersama kesulitan ada kemudahan.”</blockquote>
+          <p class="reference" id="dailyReference">QS. Al-Insyirah: 6</p>
+          <p class="small muted">Konten contoh awal. Admin dapat menggantinya dengan ayat/hadis beserta sumber yang telah diperiksa.</p>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">GERAKAN KADER</p><h2>Progres bersama</h2>
+          <div class="stats">
+            <div><strong id="taskCount">0</strong><span>Tugas tersedia</span></div>
+            <div><strong id="doneCount">0</strong><span>Laporan terkonfirmasi</span></div>
+            <div><strong id="cadreCount">0</strong><span>Kader aktif</span></div>
+          </div>
+          <p class="small muted">Hanya laporan yang telah dikonfirmasi admin yang dihitung sebagai selesai.</p>
+        </article>
+      </div>
+
+      <section id="activitySection" class="section-block">
+        <div class="section-head"><div><p class="eyebrow">AGENDA & TUGAS</p><h2>Kegiatan Ramadan</h2></div><span class="muted small">Beranda publik</span></div>
+        <div id="publicTasks" class="task-list"><div class="empty">Memuat kegiatan…</div></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-head"><div><p class="eyebrow">APRESIASI</p><h2>Kader yang sudah menyelesaikan tugas</h2></div></div>
+        <div id="publicCompletions" class="completion-list"><div class="empty">Memuat laporan terkonfirmasi…</div></div>
+      </section>
+    </section>
+
+    <section id="workspaceView" class="view hidden">
+      <div class="page-heading"><p class="eyebrow">RUANG KADER</p><h1>Assalamu’alaikum, <span id="cadreName">Kader</span>.</h1><p class="muted">Tugas dan laporan pribadi. Kader lain tidak dapat membuka laporan milikmu.</p></div>
+      <div class="grid three">
+        <article class="panel metric"><span>Total tugas saya</span><strong id="myTaskCount">0</strong></article>
+        <article class="panel metric"><span>Laporan terkonfirmasi</span><strong id="myDoneCount">0</strong></article>
+        <article class="panel metric"><span>Total poin</span><strong id="myPoints">0</strong></article>
+      </div>
+      <div class="grid two section-block">
+        <article class="panel">
+          <h2>Profil & akun</h2>
+          <p class="small muted">Login menggunakan Akun Google. Ubah nama tampilan di sini; kata sandi dikelola melalui Akun Google, bukan oleh website.</p>
+          <label for="displayName">Nama tampilan</label>
+          <input id="displayName" maxlength="80" placeholder="Nama yang ditampilkan">
+          <button class="btn btn-primary" id="saveProfileBtn">Simpan nama</button>
+          <p class="small" id="profileStatus"></p>
+        </article>
+        <article class="panel">
+          <h2>Kirim laporan tugas</h2>
+          <form id="reportForm">
+            <label for="reportTask">Pilih tugas</label><select id="reportTask" required><option value="">Pilih tugas…</option></select>
+            <label for="reportNote">Catatan / hasil kegiatan</label><textarea id="reportNote" rows="3" maxlength="1500" placeholder="Ceritakan kegiatan yang sudah dilakukan…" required></textarea>
+            <label for="reportFile">Bukti pengerjaan (gambar atau PDF, maks. 5 MB)</label><input id="reportFile" type="file" accept="image/*,.pdf">
+            <button class="btn btn-primary" type="submit" id="submitReportBtn">Kirim laporan</button>
+            <p class="small muted">Laporan masuk ke antrean admin. Poin belum bertambah sebelum dikonfirmasi.</p>
+          </form>
+        </article>
+      </div>
+      <section class="section-block"><div class="section-head"><h2>Tugas saya</h2></div><div id="myTasks" class="task-list"></div></section>
+      <section class="section-block"><div class="section-head"><h2>Riwayat laporan saya</h2></div><div id="myReports" class="task-list"></div></section>
+    </section>
+
+    <section id="adminView" class="view hidden">
+      <div class="page-heading"><p class="eyebrow">PUSAT KENDALI</p><h1>Beranda Admin</h1><p class="muted">Buat tugas, tinjau laporan, dan kelola persetujuan kader.</p></div>
+      <div class="grid two">
+        <article class="panel">
+          <h2>Buat tugas / kegiatan</h2>
+          <form id="taskForm">
+            <label for="taskTitle">Nama tugas</label><input id="taskTitle" maxlength="120" required placeholder="Contoh: Kultum ba’da Subuh">
+            <label for="taskDescription">Deskripsi & kriteria selesai</label><textarea id="taskDescription" rows="3" maxlength="2000" required placeholder="Tuliskan instruksi dan bukti yang dibutuhkan"></textarea>
+            <label for="taskPoints">Poin maksimum</label><input id="taskPoints" type="number" min="0" max="1000" value="10" required>
+            <label for="taskAssignee">Ditugaskan kepada</label><input id="taskAssignee" type="email" placeholder="Email kader (kosongkan untuk semua kader)">
+            <label class="check-row"><input id="taskPublic" type="checkbox" checked> Tampilkan tugas ini di beranda publik</label>
+            <button class="btn btn-primary" type="submit">Terbitkan tugas</button>
+          </form>
+        </article>
+        <article class="panel">
+          <h2>Pengaturan identitas website</h2>
+          <p class="small muted">Pengaturan ini tersimpan di browser perangkat ini. Untuk versi online multi-admin, pengaturan organisasi perlu disimpan ke Firestore dan dibatasi ke admin.</p>
+          <label for="settingOrg">Nama organisasi / pimpinan</label><input id="settingOrg" placeholder="Contoh: PR IPM …">
+          <label for="settingSchool">Nama sekolah</label><input id="settingSchool" placeholder="Contoh: SMK Muhammadiyah 1 Jakarta">
+          <label for="settingPc">PC IPM</label><input id="settingPc" placeholder="Contoh: PC IPM Kemayoran 1">
+          <label for="settingTitle">Judul beranda</label><input id="settingTitle" placeholder="Ramadan IPM Tracker">
+          <button class="btn btn-primary" id="saveSettingsBtn">Simpan identitas lokal</button>
+          <p class="small muted">Nama alamat/domain website diubah melalui penyedia hosting, bukan kolom ini.</p>
+        </article>
+      </div>
+      <section class="section-block">
+        <div class="section-head"><h2>Laporan menunggu konfirmasi</h2><span class="pill" id="pendingCount">0 laporan</span></div>
+        <div id="adminReports" class="task-list"></div>
+      </section>
+      <section class="section-block">
+        <div class="section-head"><h2>Pendaftaran kader</h2></div>
+        <p class="small muted">Pengguna yang login pertama kali akan berstatus menunggu. Admin dapat menyetujui atau menolak akses.</p>
+        <div id="pendingUsers" class="task-list"></div>
+      </section>
+      <section class="section-block">
+        <div class="section-head"><h2>Semua tugas</h2></div><div id="adminTasks" class="task-list"></div>
+      </section>
+    </section>
+
+    <footer class="footer"><span id="footerOrg">Ramadan IPM Tracker</span><span>Bergerak • Berilmu • Berakhlak</span></footer>
+  </main>
+  <div id="toast" class="toast hidden" role="status"></div>
+</body>
+</html>
