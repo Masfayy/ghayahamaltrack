@@ -17,15 +17,20 @@ import {getFirestore,collection,doc,getDoc,getDocs,addDoc,setDoc,updateDoc,query
     appId: "1:622646995925:web:7fd432bdbd5556afe8eb5c",
     measurementId: "G-3PVHD77JWP"
   };
+
 const CONFIG = {
-  adminEmails: ["ganti-dengan-email-admin@gmail.com"],
+  adminEmails: [
+  "masehmas107@gmail.com",
+  "fayyabdul.107@gmail.com",
+  "ipmakt.2627@gmail.com"
+  ],
   org: "PR IPM SMK Muhammadiyah 1 Jakarta",
   school: "SMK Muhammadiyah 1 Jakarta",
   pc: "PC IPM Kemayoran 1",
-  title: "Ramadan IPM Tracker",
+  title: "GHAYAH AMALTRACK",
   maxUploadBytes: 5 * 1024 * 1024
 };
-
+ 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -179,11 +184,11 @@ async function loadHijriDate() {
 async function loadPublic() {
   await loadHijriDate();
   try {
-    const [taskSnap, reportSnap, userSnap] = await Promise.all([
+    const [taskSnap, reportSnap] = await Promise.all([
       getDocs(query(collection(db, "tasks"), where("isPublic", "==", true), where("assignedToEmail", "==", ""), limit(60))),
       getDocs(query(collection(db, "reports"), where("status", "==", "approved"), limit(80)))
     ]);
-    const tasks = taskSnap.docs.map(d => ({ id:d.id, ...d.data() }));
+    const tasks = taskSnap.docs.map(d =>  ({ id:d.id, ...d.data() }));
     const reports = reportSnap.docs.map(d => ({ id:d.id, ...d.data() }));
     $("taskCount").textContent = tasks.length;
     $("doneCount").textContent = reports.length;
@@ -192,7 +197,7 @@ async function loadPublic() {
       <article class="task-card"><div><h3>${escapeHtml(task.title)}</h3><p>${escapeHtml(task.description)}</p>
       <div class="task-meta"><span class="tag">${Number(task.points || 0)} poin maks.</span><span class="tag">${task.assignedToEmail ? "Tugas khusus" : "Terbuka untuk kader"}</span></div></div>
       <button class="btn btn-outline" data-public-login>Ikut tugas</button></article>`).join("") : '<div class="empty">Belum ada tugas yang dipublikasikan admin.</div>';
-    document.querySelectorAll("[data-public-login]").forEach(b => b.addEventListener("click", login));
+    document.querySelectorAll("[data-public-login]").forEach(b => b.addEventListener("click", loginGoogle));
     $("publicCompletions").innerHTML = reports.length ? reports.map(r => `
       <article class="completion-card"><div><h3>${escapeHtml(r.taskTitle || "Tugas Ramadan")}</h3><p>${escapeHtml(r.displayName || "Kader IPM")} • dikonfirmasi ${dateLabel(r.reviewedAt)}</p></div><span class="tag success">+${Number(r.awardedPoints || 0)} poin</span></article>`).join("") : '<div class="empty">Belum ada laporan yang dikonfirmasi.</div>';
   } catch (e) {
